@@ -2275,7 +2275,11 @@ const _RG_I18N = {
 };
 function _rgLang() {
   let l = null;
-  try { l = LS.getItem('pauta_lang'); } catch (e) {}
+  try {
+    l = LS.getItem('pauta_lang');
+    if (!l) l = LS.getItem('pauta_locale');
+  } catch (e) {}
+  if (l && l.length > 2) l = l.slice(0, 2).toLowerCase();
   if (!l) l = (navigator.language || 'en').slice(0, 2).toLowerCase();
   return _RG_I18N[l] ? l : 'en';
 }
@@ -2680,7 +2684,7 @@ function showRhythmRandomizerDialog() {
     if (a === 'stop') { stopRun(); _rgClearOv(out); root.querySelector('#rg-notation').style.visibility = 'visible'; setStatus(_rgT('st_stopped')); return; }
     if (a === 'close') { stopRun(); UI.closeModal(); return; }
     stopRun();
-    if (a === 'lang') { try { LS.setItem('pauta_lang', v); } catch (err) {} status = _rgT('st_ready'); paint(); return; }
+    if (a === 'lang') { I18N.setShort(v); status = _rgT('st_ready'); paint(); return; }
     if (a === 'ts') s.ts = v;
     else if (a === 'meas') s.measures = parseInt(v);
     else if (a === 'val') s.vals = s.vals.includes(v) ? s.vals.filter(x => x !== v) : s.vals.concat(v);
@@ -2841,7 +2845,7 @@ function showPoisonRhythmDialog() {
     if (a === 'close') { stopGame(); UI.closeModal(); return; }
     if (a === 'new') { newPoison(); return; }
     stopGame();
-    if (a === 'lang') { try { LS.setItem('pauta_lang', v); } catch (err) {} paint(); return; }
+    if (a === 'lang') { I18N.setShort(v); paint(); return; }
     if (a === 'other') s.other = v;
     else if (a === 'freq') s.freq = v;
     else if (a === 'msg') s.msg = v;
@@ -3085,7 +3089,7 @@ function showPoisonSolfegeDialog() {
     if (a === 'close') { stopGame(); UI.closeModal(); return; }
     if (a === 'new') { newPoison(); return; }
     stopGame();
-    if (a === 'lang') { try { LS.setItem('pauta_lang', v); } catch (err) {} paint(); return; }
+    if (a === 'lang') { I18N.setShort(v); paint(); return; }
     if (a === 'tog') { s[v] = !s[v]; _rgSave(KEY, s); paint(); return; }
     if (a === 'other' || a === 'freq' || a === 'msg') { s[a] = v; _rgSave(KEY, s); paint(); return; }
     // clef / range / rhythm / plen change the poison itself → new poison
@@ -3724,7 +3728,7 @@ function showRhythmDictationDialog() {
     if (a === 'check') { check(); return; }
     if (a === 'show') { showAnswer(); return; }
     if (a === 'next') { next(); return; }
-    if (a === 'lang') { try { LS.setItem('pauta_lang', v); } catch (err) {} setOpen = root.querySelector('#rd-set').open; next(); return; }
+    if (a === 'lang') { I18N.setShort(v); setOpen = root.querySelector('#rd-set').open; next(); return; }
     if (a === 'rdTs') s.ts = v;
     else if (a === 'rdMeas') s.measures = parseInt(v, 10);
     else if (a === 'val') s.vals = s.vals.includes(v) ? s.vals.filter(x => x !== v) : s.vals.concat(v);

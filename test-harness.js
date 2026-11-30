@@ -114,7 +114,7 @@ export function freshAPP() {
 // only touches the DOM or plain objects is genuinely exercised.
 
 export const APP_MODULES = [
-  'globals.js', 'theory.js', 'instruments.js', 'notation.js', 'rendering.js', 'input.js',
+  'globals.js', 'i18n.js', 'theory.js', 'instruments.js', 'notation.js', 'rendering.js', 'input.js',
   'education/exercises.js', 'education/session.js', 'education/kit.js', 'playback.js', 'ui.js',
 ];
 
@@ -122,7 +122,7 @@ export const APP_MODULES = [
 // that a rename in src/ fails the suite instead of silently yielding
 // undefined — that silent case is exactly how the mirror drifted.
 const APP_EXPORT_NAMES = [
-  'APP', 'SCORE', 'AUDIO', 'UI', 'THEORY', 'INSTRUMENTS', 'MODE_RULES', 'KIT_CONFIGS',
+  'APP', 'SCORE', 'AUDIO', 'UI', 'I18N', 'THEORY', 'INSTRUMENTS', 'MODE_RULES', 'KIT_CONFIGS',
   'VALID_DURATIONS', 'NOTE_NAMES', 'CHROMATIC', 'PC_TO_DIA', 'DUR_BEATS',
   'SCORE_MEASURE_REF_RULES', 'SCORE_STAFF_REF_KEYS',
   'EXERCISE_TYPES', 'INTERVAL_NAMES', 'INTERVAL_ALIASES',
@@ -199,6 +199,7 @@ export function loadApp() {
     XMLSerializer: dom.XMLSerializer,
     Event: dom.Event,
     CustomEvent: dom.CustomEvent,
+    MutationObserver: dom.MutationObserver,
     setTimeout, clearTimeout, setInterval, clearInterval, Blob, URL,
     structuredClone,
     requestAnimationFrame: cb => setTimeout(cb, 0),

@@ -11,6 +11,7 @@ const srcDir = join(__dirname, 'src');
 
 const modules = [
   'globals.js',
+  'i18n.js',
   'theory.js',
   'instruments.js',
   'notation.js',
