@@ -6,17 +6,18 @@
   /* ── Colors ─────────────────────────────────────────────────── */
   --pauta-primary: #CC1845;
   --pauta-primary-light: #E8708A;
-  --pauta-primary-dark: #9c4221;
+  --pauta-primary-dark: #a31236;
 
-  --pauta-success: #22c55e;
-  --pauta-warning: #e6a817;
-  --pauta-error: #e06850;
+  --pauta-success: #14713F;
+  --pauta-warning: #9A6E08;
+  --pauta-error: #C22B2B;
 
-  --pauta-bg: #f0ebe3;
-  --pauta-bg-card: #fff;
+  --pauta-bg: #f5f1eb;
+  --pauta-bg-card: #fffdf9;
+  --pauta-border: #e2d9cc;
   --pauta-text: #2d3748;
-  --pauta-text-muted: rgba(74,85,104,0.7);
-  --pauta-text-subtle: rgba(74,85,104,0.5);
+  --pauta-text-muted: #5a6678;
+  --pauta-text-subtle: #8a94a3;
 
   /* ── Category Colors ────────────────────────────────────────── */
   --pauta-cat-rhythm: #F8B43C;
@@ -40,7 +41,7 @@
   --pauta-space-2xl: 24px;
 
   /* ── Border Radius (bubblier for kids) ──────────────────────── */
-  --pauta-radius-sm: 10px;
+  --pauta-radius-sm: 12px;
   --pauta-radius-md: 14px;
   --pauta-radius-lg: 18px;
   --pauta-radius-pill: 20px;
@@ -48,7 +49,7 @@
   --pauta-radius-bubble: 22px;
 
   /* ── Typography ─────────────────────────────────────────────── */
-  --pauta-font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pauta-font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --pauta-font-mono: "SF Mono", Monaco, Consolas, monospace;
 
   --pauta-text-xs: 10px;
@@ -60,9 +61,9 @@
   --pauta-text-3xl: 20px;
 
   /* ── Shadows ────────────────────────────────────────────────── */
-  --pauta-shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-  --pauta-shadow-md: 0 2px 8px rgba(0,0,0,0.08);
-  --pauta-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --pauta-shadow-sm: 0 1px 3px rgba(45,55,72,0.08);
+  --pauta-shadow-md: 0 4px 14px rgba(45,55,72,0.10);
+  --pauta-shadow-lg: 0 12px 32px rgba(45,55,72,0.16);
 
   /* ── Transitions ────────────────────────────────────────────── */
   --pauta-transition: all 0.2s ease;
@@ -88,7 +89,7 @@
 }
 .pauta-hero:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(224,104,80,0.3);
+  box-shadow: var(--pauta-shadow-lg);
 }
 .pauta-hero:active {
   transform: scale(0.98);
@@ -135,8 +136,8 @@
 
 /* Card */
 .pauta-card {
-  background: var(--pauta-bg);
-  border: 1.5px solid rgba(0,0,0,0.08);
+  background: var(--pauta-bg-card);
+  border: 1px solid var(--pauta-border);
   border-radius: var(--pauta-radius-md);
   padding: var(--pauta-space-md);
   cursor: pointer;
@@ -187,7 +188,7 @@
   margin-bottom: var(--pauta-space-md);
 }
 .pauta-pill {
-  border: 1.5px solid rgba(0,0,0,0.1);
+  border: 1px solid var(--pauta-border);
   background: transparent;
   border-radius: var(--pauta-radius-pill);
   padding: 5px 12px;
@@ -209,7 +210,7 @@
 
 /* Instrument grid button (New Score dialog) */
 .nd-instr-btn {
-  border: 1.5px solid rgba(0,0,0,0.1);
+  border: 1px solid var(--pauta-border);
   background: transparent;
   border-radius: var(--pauta-radius-pill);
   padding: 5px 8px;
@@ -278,11 +279,11 @@
 .pauta-btn.secondary {
   background: var(--pauta-bg-card);
   color: var(--pauta-text);
-  border-color: rgba(0,0,0,0.12);
+  border-color: var(--pauta-border);
 }
 .pauta-btn.secondary:hover:not(:disabled) {
   background: var(--pauta-bg);
-  border-color: rgba(0,0,0,0.2);
+  border-color: #c9bdac;
 }
 .pauta-btn.secondary:active:not(:disabled) {
   transform: scale(0.98);
@@ -375,11 +376,11 @@
 .modal-btn.secondary {
   background: var(--pauta-bg-card);
   color: var(--pauta-text);
-  border-color: rgba(0,0,0,0.12);
+  border-color: var(--pauta-border);
 }
 .modal-btn.secondary:hover:not(:disabled) {
   background: var(--pauta-bg);
-  border-color: rgba(0,0,0,0.2);
+  border-color: #c9bdac;
 }
 .modal-btn.secondary:active:not(:disabled) {
   transform: scale(0.98);
@@ -433,7 +434,7 @@
   font-family: var(--pauta-font-sans);
   color: var(--pauta-text);
   background: var(--pauta-bg-card);
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid var(--pauta-border);
   border-radius: var(--pauta-radius-md);
   transition: var(--pauta-transition);
   -webkit-appearance: none;
@@ -521,7 +522,7 @@
   display: flex;
   gap: var(--pauta-space-sm);
   padding-top: var(--pauta-space-md);
-  border-top: 1px solid rgba(0,0,0,0.08);
+  border-top: 1px solid var(--pauta-border);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
