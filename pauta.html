@@ -1826,6 +1826,7 @@ body.exercise-mode #side-tabs { opacity: 0.3; pointer-events: none; }
 }
 
 /* ── BUILD VERSION FOOTER ─────────────────────────────────────────────── */
+.app-version a { pointer-events: auto; color: inherit; text-decoration: underline; }
 .app-version {
   position: fixed;
   bottom: 0;
@@ -3256,6 +3257,8 @@ const I18N = (() => {
     "Help & tips (?)": E("Aide et conseils (?)", "Ajuda e dicas (?)"),
     "Help & Tips": E("Aide et conseils", "Ajuda e dicas"),
     "Keyboard shortcuts": E("Raccourcis clavier", "Atalhos de teclado"),
+    "Free to use. Tips are voluntary and grant no extra rights.": E("Utilisation gratuite. Les dons sont volontaires et n'accordent aucun droit supplémentaire.", "Uso gratuito. Doações são voluntárias e não concedem direitos adicionais."),
+    "Support Preludio (optional)": E("Soutenir Preludio (facultatif)", "Apoie o Preludio (opcional)"),
     "Close": E("Fermer", "Fechar"),
     "Cancel": E("Annuler", "Cancelar"),
     "Apply": E("Appliquer", "Aplicar"),
@@ -24173,6 +24176,8 @@ window.UI = UI;
 
 
 </script>
+
+<footer class="app-version">Preludio Pauta · © 2026 Eduardo de Farias Machado. All rights reserved. <a href="LICENSE">Licence</a> · <a href="THIRD_PARTY_NOTICES.md">Third-party notices</a><br>Free to use. Tips are voluntary and grant no extra rights. <a href="https://ko-fi.com/preludio" target="_blank" rel="noopener noreferrer">Support Preludio (optional)</a></footer>
 
 </body>
 </html>
